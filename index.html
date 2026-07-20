@@ -248,26 +248,40 @@
     .success {
       display: none;
       text-align: center;
-      padding: 16px 0;
+      padding: 8px 0;
     }
 
     .success .big-emoji {
-      font-size: 58px;
+      font-size: 52px;
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .success h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 24px;
+      font-size: 26px;
       color: var(--green);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .success p {
-      color: #555;
+    .success .success-details {
+      background: rgba(30, 77, 43, 0.06);
+      border: 1px solid rgba(184, 146, 42, 0.25);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
       font-size: 15px;
-      line-height: 1.6;
+      color: #444;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .success .success-footer {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
     }
 
     .deadline-note {
@@ -345,9 +359,18 @@
     </div>
 
     <div class="success" id="success-section">
+      <div class="header-tag" id="success-tag">Aanmelding bevestigd</div>
+      <div class="gold-divider">♥</div>
       <span class="big-emoji" id="success-emoji">🎂</span>
       <h2 id="success-title">Gezellig, tot snel!</h2>
-      <p id="success-message">Je aanmelding is ontvangen.</p>
+      <div class="gold-divider">♥</div>
+      <div class="event-info">
+        <span>📅 2 oktober</span>
+        <span>🕗 Vanaf 20:00</span>
+        <span>📍 Olieslager 42</span>
+      </div>
+      <div class="success-details" id="success-message"></div>
+      <p class="success-footer">Graag tot 2 oktober!</p>
     </div>
   </div>
 
@@ -422,10 +445,11 @@
            <strong>${wijn}</strong> ${wijn === 1 ? 'persoon doet' : 'personen doen'} mee aan de wijnproeverij.<br>
            We kijken ernaar uit!`;
       } else {
+        document.getElementById('success-tag').textContent = 'Aanmelding ontvangen';
         document.getElementById('success-emoji').textContent = '😢';
         document.getElementById('success-title').textContent = `Jammer, ${naam}!`;
-        document.getElementById('success-message').textContent =
-          'Je aanmelding is ontvangen. Hopelijk een volgende keer!';
+        document.getElementById('success-message').innerHTML =
+          'Hopelijk een volgende keer!';
       }
     }
   </script>
