@@ -376,21 +376,32 @@
 
   <script>
     const aanwezigRadios = document.querySelectorAll('input[name="aanwezig"]');
+    let wijnHandmatig = false;
 
     aanwezigRadios.forEach(radio => {
       radio.addEventListener('change', () => {
         const komt = radio.value === 'ja';
         document.getElementById('extra-velden').style.display = komt ? 'block' : 'none';
-        if (komt) syncWijn();
+        if (komt) { wijnHandmatig = false; syncWijn(); }
       });
+    });
+
+    document.getElementById('wijn').addEventListener('input', () => {
+      const personen = parseInt(document.getElementById('personen').value) || 1;
+      const wijn = parseInt(document.getElementById('wijn').value) || 0;
+      wijnHandmatig = wijn < personen;
+      validateWijn();
     });
 
     function syncWijn() {
       const personen = parseInt(document.getElementById('personen').value) || 1;
       const wijnInput = document.getElementById('wijn');
       wijnInput.max = personen;
-      if (parseInt(wijnInput.value) > personen) {
+      if (!wijnHandmatig) {
         wijnInput.value = personen;
+      } else if (parseInt(wijnInput.value) > personen) {
+        wijnInput.value = personen;
+        wijnHandmatig = false;
       }
       validateWijn();
     }
